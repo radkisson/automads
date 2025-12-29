@@ -1,0 +1,13 @@
+# Development dependencies
+-r requirements.txt
+
+# Development and testing tools
+pytest==8.0.0
+pytest-cov==4.0.0
+black==24.0.0
+flake8==7.0.0
+mypy==1.8.0
+
+# Additional tools for local development
+ipython==8.20.0
+jupyter==1.0.0

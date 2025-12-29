@@ -1,0 +1,29 @@
+FROM python:3.12-alpine
+
+# Install system dependencies
+RUN apk add --no-cache \
+    curl \
+    bash \
+    make
+
+# Set working directory
+WORKDIR /usr/src/app
+
+# Copy requirements first for better caching
+COPY requirements*.txt ./
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY . .
+
+# Create logs directory
+RUN mkdir -p /usr/src/app/logs
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import requests; requests.get('http://selenium:4444/wd/hub/status')" || exit 1
+
+# Default command
+CMD ["python", "./main.py"]

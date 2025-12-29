@@ -1,0 +1,27 @@
+# Configuration file for automads automation
+# This file allows you to customize the automation behavior
+# Copy this file to config.ini and fill in your actual values
+
+[automation]
+# Form data to fill in the classified ad
+title = Your ad title here
+category = Your category here
+phone = +1234567890
+location = Your location here
+
+# The description text for the ad
+description = Your ad description here. Include details about your service or product.
+
+[selenium]
+# Selenium-specific configuration
+wait_timeout = 10
+page_load_timeout = 30
+implicit_wait = 5
+
+# Chrome options (space-separated)
+chrome_options = --no-sandbox --disable-dev-shm-usage --disable-gpu
+
+[urls]
+# URLs used in the automation
+login_url = http://www.udec.cl/clasificados2/?q=user
+create_ad_url = http://www.udec.cl/clasificados2/user/YOUR_USER_ID?q=node/add/ed-classified
